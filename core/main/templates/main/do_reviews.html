@@ -1,0 +1,43 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Համով Պատառ</title>
+    <link rel="stylesheet" href="{%static 'css/styles.css'%}">
+</head>
+
+<body class="body">
+    <header>
+        <div class="header_div">
+            <img class="bg_image" src="{% static '/images/header_bg.jpg' %}" alt="bachground_image">
+            <div class="pages_menu">
+                <form method="post" style="display: flex;">
+                    {% csrf_token %}
+                    <button class="logo_home" name="value" value="home_button_clicked">
+                        <img src="{%static '/images/logo.jpg'%}"
+                         class="home_image_button"
+                         value="home_button_clicked">
+                    </button>
+                    <div class="pages">
+                        <button class="page_btn menu" name="value" value="menu"><b>Մենյու</b></button>
+                        <button class="page_btn about_us" name="value" value="obout_us"><b>Մեր մասին</b></button>
+                        <button class="page_btn our team" name="value" value="out_team"><b>Մեր թիմը</b></button>
+                        <button class="page_btn gallery" name="value" value="gallery"><b>Ֆոտոշարք</b></button>
+                        <button class="page_btn contacts" name="value" value="contacts"><b>Կոնտակտներ</b></button>
+                        <button class="page_btn do_reviews" name="value" value="do_reviews"><b>Գնահատեք մեզ</b></button>
+                        <button class="page_btn reviews" name="value" value="re"><b>Գնահատականներ</b></button>
+
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </header>
+
+</body>
+
+</html>

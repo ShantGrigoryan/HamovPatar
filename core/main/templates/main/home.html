@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Համով Պատառ</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        
+        <div class="header-content">
+            <div class="flex items-center">
+                <button class="logo-home" name="value" value="home_button_clicked">
+                    <img src="{% static 'images/logo.png' %}" alt="Vkusny Kusochek Logo" class="logo">
+                </button>
+            </div>
+            <form method="post" class="nav-form">
+                {% csrf_token %}
+                <nav class="nav hidden md:flex space-x-6">
+                    <button class="nav-link" name="value" value="menu"><b>Մենյու</b></button>
+                    <button class="nav-link" name="value" value="about_us"><b>Մեր մասին</b></button>
+                    <button class="nav-link" name="value" value="new_dishes"><b>Մեր թիմը</b></button>
+                    <button class="nav-link" name="value" value="gallery"><b></b>Գնահատեք մեզ</button>
+                    <button class="nav-link" name="value" value="contacts"><b>Կոնտակտներ</b></button>
+                </nav>
+            </form>
+            <!-- <div class="flex items-center space-x-4">
+                <img class="lang-icon" src="{% static 'images/lang.svg' %}" alt="Language Icon">
+                <select name="languages" class="lang-select" onmouseout="this.size=1">
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                    <option value="hy">HY</option>
+                </select>
+                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0a7.5 7.5 0 111.415-1.414L21 21z"></path>
+                </svg>
+            </div> -->
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg">
+        <img class="hero-bg-image" src="{% static 'images/header_bg.jpg' %}" alt="Juicy Grilled Meat">
+        <div class="hero-content">
+            <h1 class="hero-title">Համով Պատառ</h1>
+            <p class="hero-subtitle">Վայր որտեղ ամեն պատառը — նախորդից համեղ է!</p>
+            <button class="btn-orange">Իմանալ ավելին</button>
+        </div>
+    </section>
+
+    <!-- Menu Categories Section -->
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Մենյու</h2>
+        <div class="categories-container">
+            <div class="category-circle active">
+                <!-- <img class="category-image" src="{% static 'images/snacks.svg' %}" alt="Закуски"> -->
+                <span>Նախուտեստ</span>
+            </div>
+            <div class="category-circle">
+                <!-- <img class="category-image" src="{% static 'images/salads.svg' %}" alt="Салаты"> -->
+                <span>Աղցաններ</span>
+            </div>
+            <div class="category-circle">
+                <!-- <img class="category-image" src="{% static 'images/soups.svg' %}" alt="Супы"> -->
+                <span>Ապուրներ</span>
+            </div>
+            <div class="category-circle">
+                <!-- <img class="category-image" src="{% static 'images/hot_dishes.svg' %}" alt="Основные"> -->
+                <span>Տաք ուտեստներ</span>
+            </div>
+            <div class="category-circle">
+                <!-- <img class="category-image" src="{% static 'images/side_dishes.svg' %}" alt="Гарниры"> -->
+                <span>Կողմնակի ճաշատեսակներ</span>
+            </div>
+            <div class="category-circle">
+                <!-- <img class="category-image" src="{% static 'images/desserts.svg' %}" alt="Десерты"> -->
+                <span>Դեսսերտ</span>
+            </div>
+            <div class="category-circle">
+                <!-- <img class="category-image" src="{% static 'images/drinks.svg' %}" alt="Напитки"> -->
+                <span>Ըմպելիքներ</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dishes Section -->
+    <section class="dishes-section">
+        <div class="dish-grid">
+            <div class="dish-card">
+                <img src="{% static 'images/cheese_assortment.jpg' %}" alt="Сырные ассорти" class="dish-image">
+                <div class="p-4">
+                    <h3 class="dish-title">Сырные ассорти</h3>
+                    <p class="dish-description">Лаваш, Чеддер, Чечил</p>
+                    <div class="dish-rating">★★★★☆</div>
+                    <p class="dish-time">Время приготовления: 15 мин</p>
+                </div>
+            </div>
+            <!-- Additional dish cards can be added here -->
+        </div>
+        <div class="text-center mt-8">
+            <a href="#more" class="see-more">Посмотреть больше</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <h2 class="section-title">О нас</h2>
+        <div class="about-content">
+            <img src="{% static 'images/chef_slicing.jpg' %}" alt="Chef slicing food" class="about-image">
+            <div>
+                <p class="about-text">Мы — команда энтузиастов, которые любят создавать вкусные и качественные блюда. Наша миссия — сделать каждый ваш визит незабываемым.</p>
+                <p class="about-text">Наши повара используют только свежие ингредиенты, чтобы каждый кусочек был настоящим удовольствием для ваших вкусовых рецепторов.</p>
+                <p class="about-text">Приходите к нам, чтобы насладиться атмосферой и нашими фирменными блюдами!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <img src="{% static 'images/logo.jpg' %}" alt="Vkusny Kusochek Logo" class="logo">
+        <div class="footer-content">
+            <p>Контакты: +7 (999) 123-45-67</p>
+            <p>Email: info@vkusnykusochek.ru</p>
+            <div class="social-links">
+                <a href="#" class="social-link">VK</a>
+                <a href="#" class="social-link">Telegram</a>
+                <a href="#" class="social-link">Instagram</a>
+            </div>
+            <a href="#privacy" class="privacy-link">Политика конфиденциальности</a>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script>
+        document.querySelectorAll('.category-circle').forEach(circle => {
+            circle.addEventListener('click', () => {
+                document.querySelectorAll('.category-circle').forEach(c => c.classList.remove('active'));
+                circle.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
